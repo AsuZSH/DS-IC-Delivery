@@ -13,7 +13,7 @@
 
 ![正弦输入与数字输出还原的阶梯电压](SDADC-HR/tracking.svg)
 
-[查看逐次读数](SDADC-HR/words.csv) · [下载两个工程及离线报告](https://github.com/AsuZSH/AnalogLean-IC-Delivery/releases/tag/v2026.12.25-1)
+[查看逐次读数](SDADC-HR/words.csv) · [下载两个工程及离线报告](https://github.com/AsuZSH/DS-IC-Delivery/releases/tag/v2026.12.25-1)
 
 ## 如何打开工程
 
