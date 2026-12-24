@@ -23,7 +23,7 @@
 
 ![125 Hz 正弦输入和 DAC 重建波形](SDADC-HR/tracking.svg)
 
-[逐码数据](SDADC-HR/words.csv) · [光学传感工程](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-1/BioSense-O16.zip) · [模数转换工程](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-1/SDADC-HR.zip) · [仿真报告与使用说明](https://github.com/AsuZSH/DS-IC-Delivery/releases/tag/v2026.12.25-1)
+[逐码数据](SDADC-HR/words.csv) · [光学传感工程](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-2/BioSense-O16.zip) · [模数转换工程](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-2/SDADC-HR.zip) · [仿真报告与使用说明](https://github.com/AsuZSH/DS-IC-Delivery/releases/tag/v2026.12.25-2)
 
 ## 交付内容
 
@@ -36,6 +36,6 @@
 
 结果来自设计仿真。主工程原理图按光学 37 张、ADC 98 张统计。ADC 全电路已完成启动与首周期仿真；正弦跟踪和单音频谱来自两项独立行为仿真，24 位表示字长。光学工程的控制逻辑采用行为模型，灯电流按保存点统计。强背景、发射噪声和连续采样精度见[光学对标表](BioSense-O16/benchmark.csv)，稳态功耗与精度见[ADC 对标表](SDADC-HR/benchmark.csv)。
 
-工程依赖使用者已有的 Cadence 授权和对应工艺库。跟踪图及逐码数据为独立补充实验，首版 ZIP 未包含该项。
+工程依赖使用者已有的 Cadence 授权和对应工艺库。
 
 </details>
