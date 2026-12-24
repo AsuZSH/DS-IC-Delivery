@@ -1,22 +1,22 @@
-# BioSense O16 与 ΣΔ ADC SDAR4 HR
+# 两个芯片设计案例：光学传感与模数转换
 
-[下载工程包、SHA-256 与离线报告](https://github.com/AsuZSH/AnalogLean-IC-Delivery/releases/tag/v2026.12.25-1) · 使用同名工程 ZIP，不要下载 GitHub 自动生成的 Source code。
+这两个工程分别解决两个问题：如何用光检测微弱信号，以及如何把连续变化的电压变成数字。下表是**设计仿真结果，不是实物芯片测试**。
 
-| 工程及对标报告 | 构建时间（UTC+8） | 原生原理图 | 终端测试 |
-|---|---|---:|---|
-| [BioSense O16 · TI AFE4404](BioSense-O16/README.md) | 2026-12-25 01:05:21 | 37 | I²C 写入、采光首读、三灯单选满码 |
-| [ΣΔ ADC · TI ADS127L01](SDADC-HR/README.md) | 2026-12-25 01:05:54 | 98 | 全晶体管启动与首周期、独立校准行为频谱 |
+| 项目 | 对标产品 | 已经做到了什么 | 还差什么 |
+|---|---|---|---|
+| [光学传感前端](BioSense-O16/README.md) | TI AFE4404 | 三路灯可分别驱动，目标 100 mA，仿真为 **99.73 mA** | 强光下的接收表现、发射噪声还没达标 |
+| [高分辨率模数转换器](SDADC-HR/README.md) | TI ADS127L01 | 行为仿真中，**每秒输出 12.8 万个 24 位数据**，能跟踪正弦输入 | 晶体管电路只验证到启动，稳态功耗和实际精度还未确认 |
 
-### 打开方法
+## 数字输出能跟上输入吗？
 
-在已配置授权的 Rocky9 环境，将工程 ZIP 解压到可写、无空格的 Linux 目录。进入包含 `verify.sh` 的目录：
+蓝线是对齐时间后的输入，红线是用芯片模型每次输出的数字还原的电压。上图看一整个周期，下图放大过零和峰顶。每个周期更新 **1,024 次**，小台阶对应一次次读数。24 位指每个数据的长度，不代表 24 位都准确。
 
-```bash
-bash verify.sh
-```
+![正弦输入与数字输出还原的阶梯电压](SDADC-HR/tracking.svg)
 
-终端逐项打印结果和 CSV 路径。在 3390 远程桌面的终端进入同一目录，使用 `bash open.sh` 在 Virtuoso 中打开测试台和芯片顶层。工程包提供原生 OA 原理图和独立命令行测试，不含 Maestro 历史、仿真原始波形、EDA 工具、许可证或 PDK。修改原理图后，应重新导出并核对网表。
+[查看逐次读数](SDADC-HR/words.csv) · [下载两个工程及离线报告](https://github.com/AsuZSH/AnalogLean-IC-Delivery/releases/tag/v2026.12.25-1)
 
-### 对标范围
+## 如何打开工程
 
-BioSense 的满码保护按仿真采样点判断，功耗有条件限制，强背景与发射噪声未达目标。ADC 的首周期功耗不是稳态功耗，行为频谱不代表全晶体管整机性能。详见两份对标报告与 [BioSense 表](BioSense-O16/benchmark.csv)、[ADC 表](SDADC-HR/benchmark.csv)。
+[光学传感使用说明](BioSense-O16/README.md) · [模数转换使用说明](SDADC-HR/README.md)
+
+上方跟踪图和逐码数据为新增独立行为仿真，首次发布的 ZIP 未包含这项测试。请使用发布页的工程 ZIP，不要使用 Source code。
