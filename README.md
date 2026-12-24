@@ -25,9 +25,9 @@
 
 ## Cadence 工程
 
-[光学传感前端](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-2/BioSense-O16.zip) · [四阶 ΣΔ ADC](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-2/SDADC-HR.zip) · [对标报告与工程下载](https://github.com/AsuZSH/DS-IC-Delivery/releases/tag/v2026.12.25-2)
+[光学传感前端](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-3/BioSense-O16.zip) · [四阶 ΣΔ ADC](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-3/SDADC-HR.zip) · [对标报告与工程下载](https://github.com/AsuZSH/DS-IC-Delivery/releases/tag/v2026.12.25-3)
 
-当前下载为上一版工程，预存工作台版正在验证中。
+解压后进入含 `cds.lib` 的工程根目录，打开终端输入 `virtuoso &`。在 Library Manager 中打开项目页列出的 **maestro** 工作台，点击 **Run**。
 
 <details>
 <summary>仿真范围</summary>

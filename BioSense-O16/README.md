@@ -1,6 +1,6 @@
 # BioSense O16｜光学传感前端
 
-[下载工程](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-2/BioSense-O16.zip) · [对标表](benchmark.csv) · [返回首页](../README.md)
+[下载工程](https://github.com/AsuZSH/DS-IC-Delivery/releases/download/v2026.12.25-3/BioSense-O16.zip) · [对标表](benchmark.csv) · [返回首页](../README.md)
 
 **从驱动 LED 到读出微弱光电流。** 三路 LED 逐一驱动时，满码电流均为 **99.725 mA**。在 500 kΩ 跨阻、两倍增益下，约 **509 nA** 的光电流可转换为 **0.500 V** 的输出。
 
@@ -44,12 +44,23 @@
 - [第 7、71–72 页](https://www.ti.com/lit/ds/symlink/afe4404.pdf#page=71)：20 Hz 是噪声积分带宽。接收参考点用 500 kΩ、半量程输出、16 次转换；强背景为额外压力测试。
 - [第 19、30 页](https://www.ti.com/lit/ds/symlink/afe4404.pdf#page=19)：TI 的 22 位是转换码宽，平均次数可设为 1–16 次。O16 参考点 16 次读数的均值偏差为 108.12 µV，半步目标为 66.71 µV。原理图数按主工程统计，另加的测试台不计入。
 </details>
+## GitHub 下载包复跑
 
-## 工程入口
+三路 LED 脉冲中心均约 **99.717 mA**，单路保存点最高 **99.791 mA**。主机写入得到五次应答，STOP 出现在 **122.217 µs**。表中原分项仿真的稳态平台和正向总峰，与本次原生台的脉冲中心和各路最大值分开统计。
 
-软件：Cadence Virtuoso、ADE Maestro、Spectre；工艺：TSMC 18BCD Gen3。
+## 打开顶层工作台
 
-- 顶层工作台：BS1_V2 / bs_host_tb / maestro（HOST_STOP）
-- 芯片顶层：BS1_V2 / bs_top / schematic
+**所需软件**：Cadence Virtuoso、ADE Assembler（Maestro）、Spectre。工艺：TSMC 18BCD Gen3 1P6M 1.4p4b（站点的 `PDK_ROOT` 指向工艺根目录）。
 
-构建时间：2026-12-25T01:52:14+08:00
+1. 解压后进入 **`BioSense-O16/`**，即含 `cds.lib` 的目录。在这里打开终端，输入 `virtuoso &`。
+2. 在 **Library Manager** 按下表依次选择库、测试台和 **maestro** 视图，双击打开。
+3. 点击 **Run**。在 **Results** 查看本次仿真的数值，从 **Outputs** 选择波形绘图。
+
+| 库 → 顶层工作台 → 视图 | 测试 | 运行结果 |
+|---|---|---|
+| BS1_V2 → bs_led_tb → maestro | LED_FULL | 三路 LED 逐一满码驱动：查看电流波形、脉冲中心电流（MID_mA）及各路保存点峰值（PEAK_mA）。 |
+| BS1_V2 → bs_host_tb → maestro | HOST_STOP | 芯片顶层：查看主机写入波形、五次应答电压 ACK1_V 至 ACK5_V（约 52 mV）和停止时刻 STOP_us（约 122.22 µs）。 |
+
+**芯片顶层**：`BS1_V2 / bs_top / schematic`。查看测试台接线时，打开对应测试台的 `schematic` 视图。
+
+构建时间：2026-12-25T02:22:43+08:00　·　对标表汇总多项仿真和计算，单次运行显示所选工作台的结果。

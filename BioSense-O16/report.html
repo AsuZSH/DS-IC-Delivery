@@ -134,10 +134,33 @@ code,pre,details{background:#edf5f6;padding:3px 6px}details{padding:1em}summary{
 <li><a href="https://www.ti.com/lit/ds/symlink/afe4404.pdf#page=19">第 19、30 页</a>：TI 的 22 位是转换码宽，平均次数可设为 1–16 次。O16 参考点 16 次读数的均值偏差为 108.12 µV，半步目标为 66.71 µV。原理图数按主工程统计，另加的测试台不计入。</li>
 </ul>
 </details>
-<h2>工程入口</h2>
-<p>软件：Cadence Virtuoso、ADE Maestro、Spectre；工艺：TSMC 18BCD Gen3。</p>
-<ul>
-<li>顶层工作台：BS1_V2 / bs_host_tb / maestro（HOST_STOP）</li>
-<li>芯片顶层：BS1_V2 / bs_top / schematic</li>
-</ul>
-<p>构建时间：2026-12-25T01:52:14+08:00</p></body></html>
+<h2>打开顶层工作台</h2>
+<p><strong>所需软件</strong>：Cadence Virtuoso、ADE Assembler（Maestro）、Spectre。工艺：TSMC 18BCD Gen3 1P6M 1.4p4b（站点的 <code>PDK_ROOT</code> 指向工艺根目录）。</p>
+<ol>
+<li>解压后进入 <strong><code>BioSense-O16/</code></strong>，即含 <code>cds.lib</code> 的目录。在这里打开终端，输入 <code>virtuoso &amp;</code>。</li>
+<li>在 <strong>Library Manager</strong> 按下表依次选择库、测试台和 <strong>maestro</strong> 视图，双击打开。</li>
+<li>点击 <strong>Run</strong>。在 <strong>Results</strong> 查看本次仿真的数值，从 <strong>Outputs</strong> 选择波形绘图。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>库 → 顶层工作台 → 视图</th>
+<th>测试</th>
+<th>运行结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BS1_V2 → bs_led_tb → maestro</td>
+<td>LED_FULL</td>
+<td>三路 LED 逐一满码驱动：查看电流波形、脉冲中心电流（MID_mA）及各路保存点峰值（PEAK_mA）。</td>
+</tr>
+<tr>
+<td>BS1_V2 → bs_host_tb → maestro</td>
+<td>HOST_STOP</td>
+<td>芯片顶层：查看主机写入波形、五次应答电压 ACK1_V 至 ACK5_V（约 52 mV）和停止时刻 STOP_us（约 122.22 µs）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>芯片顶层</strong>：<code>BS1_V2 / bs_top / schematic</code>。查看测试台接线时，打开对应测试台的 <code>schematic</code> 视图。</p>
+<p>构建时间：2026-12-25T02:22:43+08:00　·　对标表汇总多项仿真和计算，单次运行显示所选工作台的结果。</p></body></html>
